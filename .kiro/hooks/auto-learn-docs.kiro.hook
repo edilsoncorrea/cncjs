@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Auto-Learn Documentation",
+  "description": "After each agent execution, if investigation was performed (reading code, searching patterns, analyzing architecture), remind the agent to update or create steering documentation with the new knowledge gained.",
+  "version": "1",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review what you just investigated or explained. If you read code files, searched for patterns, or discovered new architectural knowledge that isn't already in .kiro/steering/, update an existing steering file or create a new one to capture this knowledge. Only do this if the investigation revealed something substantive that would be useful for future work. Skip if the answer was trivial or already documented. When creating/updating, keep the same format and structure as existing steering files (with appropriate inclusion: auto or manual front-matter)."
+  }
+}
